@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CategoryHero from '../components/CategoryHero.astro';
+import { collections } from '../data/collections';
+---
+<SiteLayout title="Photography and film" description="Explore Khalidopia wedding, portrait, video and event collections.">
+  <div class="category-sequence" id="work">{collections.map((collection, index) => <CategoryHero collection={collection} index={index} />)}</div>
+</SiteLayout>
+<script>
+  // Preserve old shared category URLs while collections now have dedicated pages.
+  const category = new URLSearchParams(location.search).get('category');
+  const targets: Record<string,string> = { wedding:'/work/weddings/',portrait:'/work/portraits/',film:'/films/',event:'/work/events/' };
+  if (category && targets[category]) location.replace(targets[category]);
+</script>

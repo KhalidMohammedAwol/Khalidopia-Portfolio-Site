@@ -1,0 +1,5 @@
+# Backend only. Set these as Worker secrets for production.
+RESEND_API_KEY=
+INQUIRY_TO=
+INQUIRY_FROM=
+ALLOWED_ORIGINS=http://localhost:4321,http://127.0.0.1:4321

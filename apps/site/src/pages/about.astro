@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import FrameHero from '../components/FrameHero.astro';
+import { isStudyPreview } from '../data/projects';
+import { collections } from '../data/collections';
+import { catalog } from '../data/catalog';
+const image = isStudyPreview ? { src: '/local-media/A7403519.webp', alt: 'A bride sharing a moment with a guest', focal: '50% 36%' } : catalog.weddings[0]?.image;
+---
+<SiteLayout title="Studio" description="Khalidopia. Photography and film for weddings, portraits and events.">
+  <FrameHero title="The studio." label="Behind the frame" image={image} subtitle={'Khalidopia / Photography & film\nWeddings · Portraits · Events'} target="#studio" />
+  <section class="editorial-section section-split" id="studio"><div class="section-label"><h2>About.<sup>(01)</sup></h2><p class="eyebrow">Khalidopia</p></div><div><p class="statement">A visual journal of <span class="quiet">people, connection, and celebration.</span></p><dl class="detail-list mono"><div><dt>Photography</dt><dd>Weddings · Portraits · Events</dd></div><div><dt>Moving images</dt><dd>Film</dd></div><div><dt>Inquiries</dt><dd><a href="/inquire/">Start a conversation ↗</a></dd></div></dl></div></section>
+  <section class="editorial-section section-split"><div class="section-label"><h2>The<br />collections.<sup>(02)</sup></h2></div><div class="studio-collections">{collections.map((collection,index) => <a href={collection.href}><span class="mono">0{index + 1}</span><h3>{collection.title}</h3><span aria-hidden="true">↗</span></a>)}</div></section>
+</SiteLayout>
+<style>.studio-collections a { display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:16px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none; }.studio-collections h3 { font-size:clamp(34px,4.5vw,68px); }.studio-collections .mono { color:var(--muted); }</style>

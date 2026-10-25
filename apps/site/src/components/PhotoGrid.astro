@@ -1,0 +1,16 @@
+---
+import Lightbox from './Lightbox.astro';
+export interface CollectionPhoto { src: string; alt: string; focal: string; width?: number; height?: number; srcset?: string; }
+interface Props { images: CollectionPhoto[]; title: string; }
+const { images, title } = Astro.props;
+---
+<div class="photo-grid" aria-label={`${title} image gallery`}>
+  {images.map((image, index) => <a class="photo" href={image.src} data-lightbox-index={index} aria-label={`View ${image.alt}`}><img src={image.src} srcset={image.srcset} sizes="(max-width: 700px) 100vw, 50vw" alt={image.alt} width={image.width} height={image.height} loading={index > 1 ? 'lazy' : 'eager'} style={`object-position:${image.focal}`} /></a>)}
+</div>
+{images.length > 0 && <Lightbox />}
+<style>
+.photo-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px;margin-top:40px; }
+.photo { display:block;overflow:hidden;background:#f0eee8;cursor:zoom-in; }
+.photo img { display:block;width:100%;height:auto; }
+@media(max-width:700px) { .photo-grid { grid-template-columns:1fr;gap:16px;margin-top:28px; } }
+</style>

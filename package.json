@@ -1,0 +1,24 @@
+{
+  "name": "khalidopia-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/site",
+    "packages/content-schema"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/site",
+    "build": "npm run build --workspace apps/site",
+    "test": "npm run test --workspace packages/content-schema",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext packages/content-schema/src/index.ts",
+    "check": "npm run check --workspace apps/site",
+    "build:release": "npm run build:release --workspace apps/site",
+    "test:inquiry": "node --test apps/inquiry-worker/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,128 @@
+    <dialog class="lightbox" aria-label="Full-screen image viewer">
+      <button class="lightbox-backdrop" type="button" tabindex="-1" aria-label="Close image viewer"></button>
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+      <button class="lightbox-fit" type="button" aria-pressed="false">Fill screen</button>
+      <div class="lightbox-stage"><img class="lightbox-image" alt="" draggable="false" /></div>
+      <button class="lightbox-prev" type="button" aria-label="Previous image">←</button>
+      <button class="lightbox-next" type="button" aria-label="Next image">→</button>
+      <p class="lightbox-count" aria-live="polite"></p>
+    </dialog>
+<style>
+  /* Never let author display rules expose a closed native dialog. */
+  .lightbox:not([open]) { display: none; }
+  .lightbox {
+    position: fixed; inset: 0; width: 100%; height: 100dvh;
+    max-width: none; max-height: none; margin: 0; padding: 0;
+    border: 0; overflow: hidden; color: var(--ink); background: #f8f7f2;
+  }
+  .lightbox::backdrop { background: #f8f7f2; }
+  .lightbox-backdrop {
+    position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+    border: 0; padding: 0; background: transparent;
+  }
+  .lightbox-stage {
+    position: absolute; inset: 64px 80px 64px; z-index: 1;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
+  }
+  .lightbox-image {
+    display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+    object-fit: contain; pointer-events: auto; touch-action: pan-y pinch-zoom;
+    user-select: none; -webkit-user-select: none;
+  }
+  .lightbox[data-fill] .lightbox-image { width: 100%; height: 100%; object-fit: cover; }
+  .lightbox button:not(.lightbox-backdrop) {
+    position: absolute; z-index: 2; min-width: 44px; min-height: 44px;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px;
+    font: inherit; color: var(--ink); background: rgb(255 255 255 / .92);
+    touch-action: manipulation; cursor: pointer;
+  }
+  .lightbox button:not(.lightbox-backdrop):active { background: #e5ebe2; }
+  .lightbox-close { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); font-size: 24px !important; }
+  .lightbox-fit { top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); }
+  .lightbox-prev { left: 12px; top: calc(50% - 22px); }
+  .lightbox-next { right: 12px; top: calc(50% - 22px); }
+  .lightbox-count {
+    position: absolute; z-index: 2; bottom: max(12px, env(safe-area-inset-bottom));
+    left: 50%; transform: translateX(-50%); margin: 0; padding: 8px 12px;
+    border-radius: 999px; background: rgb(255 255 255 / .92); color: var(--ink);
+    font-size: 12px; pointer-events: none; white-space: nowrap;
+  }
+
+@media(max-width:700px) { .lightbox-stage { inset:0; }.lightbox-prev,.lightbox-next { top:auto;bottom:max(12px,env(safe-area-inset-bottom)); } }
+</style>
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>('.lightbox');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-lightbox-index]')];
+  if (lightbox && items.length) {
+    const image = lightbox.querySelector<HTMLImageElement>('.lightbox-image')!;
+    const count = lightbox.querySelector<HTMLElement>('.lightbox-count')!;
+    const close = lightbox.querySelector<HTMLButtonElement>('.lightbox-close')!;
+    const fit = lightbox.querySelector<HTMLButtonElement>('.lightbox-fit')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let lastTrigger: HTMLElement | undefined;
+    let previousOverflow = '';
+    let fade: Animation | undefined;
+    let animateImage = true;
+
+    const show = (index: number, animate = true) => {
+      current = (index + items.length) % items.length;
+      const source = items[current].querySelector('img')!;
+      animateImage = animate;
+      fade?.cancel();
+      image.src = source.src;
+      image.alt = source.alt;
+      image.style.objectPosition = source.style.objectPosition || '50% 12%';
+      count.textContent = `Frame ${current + 1} of ${items.length}`;
+    };
+    image.addEventListener('load', () => {
+      if (lightbox.open && animateImage && !reducedMotion.matches) {
+        fade = image.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
+    });
+    items.forEach((item, index) => item.addEventListener('click', event => {
+      event.preventDefault();
+      lastTrigger = item;
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      show(index, event.detail !== 0);
+      lightbox.showModal();
+      close.focus();
+    }));
+    close.addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox-backdrop')!.addEventListener('click', () => lightbox.close());
+    fit.addEventListener('click', () => {
+      const fill = lightbox.toggleAttribute('data-fill');
+      fit.setAttribute('aria-pressed', String(fill));
+      fit.textContent = fill ? 'Fit photo' : 'Fill screen';
+    });
+    lightbox.querySelector('.lightbox-prev')!.addEventListener('click', event => show(current - 1, (event as MouseEvent).detail !== 0));
+    lightbox.querySelector('.lightbox-next')!.addEventListener('click', event => show(current + 1, (event as MouseEvent).detail !== 0));
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('close', () => {
+      fade?.cancel();
+      document.body.style.overflow = previousOverflow;
+      lastTrigger?.focus({ preventScroll: true });
+    });
+    lightbox.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); lightbox.close(); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1, false); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1, false); }
+    });
+    let start: { id: number; x: number; y: number } | undefined;
+    image.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) { start = undefined; return; }
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      image.setPointerCapture(event.pointerId);
+    });
+    image.addEventListener('pointercancel', () => { start = undefined; });
+    image.addEventListener('pointerup', event => {
+      if (!start || start.id !== event.pointerId) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = undefined;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    });
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) fade?.cancel(); });
+  }
+</script>

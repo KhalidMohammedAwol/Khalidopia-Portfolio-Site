@@ -1,0 +1,38 @@
+---
+interface Props { title: string; label?: string; image?: { src: string; alt: string; focal?: string }; subtitle?: string; target?: string; }
+const { title, label = 'Photography & film', image, subtitle = 'Weddings · Portraits · Events', target = '#work' } = Astro.props;
+---
+<section class="frame-hero" aria-label={label}>
+  {image && <img class="hero-photo" src={image.src} alt={image.alt} style={`object-position: ${image.focal ?? '50% 45%'}`} fetchpriority="high" />}
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-guides" aria-hidden="true"></div>
+  <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-topline mono"><span>Visual journal / Khalidopia</span><span><i class="record-dot" aria-hidden="true"></i> Frame 001</span></div>
+  <div class="hero-center" data-reveal><p class="eyebrow">{label}</p><h1>{title}</h1><a class="hero-explore mono" href={target} aria-label="Explore the page below">↓</a><p class="hero-description mono">{subtitle}</p></div>
+  <div class="hero-baseline mono"><span>Still & moving images</span><a href={target}>Scroll to explore ↓</a><span>01 / 04</span></div>
+  <div class="frame-ruler" aria-hidden="true"></div>
+</section>
+<style>
+.frame-hero { position: relative; isolation: isolate; min-height: 680px; height: calc(100svh - 72px); max-height: 1250px; overflow: hidden; background: #262520; }
+.hero-photo { position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position:absolute;z-index:-2;inset:0;background:rgb(12 15 13 / .26); }
+.hero-guides { position: absolute; z-index: -1; inset: 0 33.333%; border-inline: 1px dashed #fff1d422; }
+.hero-topline,.hero-baseline { position: absolute; left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; gap: 20px; font-size: 9px; color: #fff1d4; }
+.hero-topline { top: 28px; }
+.hero-topline > span:last-child { display: flex; align-items: center; gap: 10px; }
+.hero-baseline { bottom: 34px; }
+.hero-baseline a { text-decoration: none; }
+.hero-center { display: flex; position: absolute; inset: 0; padding: 60px 20px; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.hero-center h1 { max-width: none; font-size: clamp(64px, 9vw, 148px); letter-spacing: -.065em; color: #fff1d4; }
+.hero-center .eyebrow { margin-bottom: 25px; color: #fff1d4; }
+.hero-description { max-width: 310px; margin: 27px 0 0; color: #fff1d4; font-size: 10px; white-space: pre-line; }
+.hero-explore { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #fff1d480; border-radius: 50%; text-decoration: none; margin-top: 36px; font-size: 16px; }
+.frame-corners { position: absolute; inset: 14px 16px 20px; pointer-events: none; }
+.frame-corners i { position: absolute; width: 16px; height: 16px; border-color: #fff1d480; border-style: solid; border-width: 0; }
+.frame-corners i:nth-child(1) { top:0;left:0;border-top-width:1px;border-left-width:1px; }
+.frame-corners i:nth-child(2) { top:0;right:0;border-top-width:1px;border-right-width:1px; }
+.frame-corners i:nth-child(3) { bottom:0;left:0;border-bottom-width:1px;border-left-width:1px; }
+.frame-corners i:nth-child(4) { bottom:0;right:0;border-bottom-width:1px;border-right-width:1px; }
+.frame-ruler { position: absolute; bottom:0; left:0; right:0; height: 6px; opacity:.3; background: repeating-linear-gradient(90deg,transparent 0,transparent 29px,#f1e6c9 29px,#f1e6c9 30px); }
+@media(max-width:700px) { .frame-hero { height: calc(100svh - 66px); min-height: 540px; } .hero-center h1 { font-size: clamp(50px,12vw,86px); } .hero-topline { font-size: 7px; top: 30px; } .hero-baseline { font-size: 8px; bottom: 38px; } .hero-baseline > span:first-child { display:none; } .hero-description { font-size: 9px; max-width: 240px; } .hero-center { padding-inline: 18px; } .hero-guides { inset-inline: 25%; } }
+</style>
