@@ -1,0 +1,59 @@
+---
+import type { collections } from '../data/collections';
+interface Props { collection: (typeof collections)[number]; index: number; }
+const { collection, index } = Astro.props;
+const Heading = index === 0 ? 'h1' : 'h2';
+---
+<section id={collection.id} class:list={['category-hero', `tone-${collection.tone}`, !collection.image && 'category-without-image']} aria-labelledby={`${collection.id}-title`} data-parallax>
+  {collection.image ? <div class="category-photo"><img src={collection.image.src} alt={collection.image.alt} style={`object-position:${collection.image.focal}`} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} data-parallax-image /></div> : <div class="motion-art" aria-hidden="true"><span></span><span></span><span></span><div class="play-outline">▷</div></div>}
+  <div class="category-guides" aria-hidden="true"></div><div class="category-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="category-top mono"><span>Khalidopia / {collection.title}</span><span>0{index + 1} — 04</span></div>
+  <div class="category-copy" data-reveal>
+    <p class="eyebrow">{index === 2 ? 'Moving images' : 'Photography'} / 0{index + 1}</p>
+    <Heading id={`${collection.id}-title`}>{collection.title}<span aria-hidden="true">.</span></Heading>
+    <p class="category-subtitle">{collection.subtitle}</p>
+    <a class="button category-link" href={collection.href}>Explore collection<span aria-hidden="true">↗</span></a>
+    {index === 2 && !collection.entries.some(entry => entry.image) && <p class="coming-soon mono">The film collection is coming soon</p>}
+  </div>
+  <div class="category-bottom mono"><span>Still moments. Moving stories.</span><a href={index < 3 ? `#${['weddings','portraits','videos','events'][index + 1]}` : '/inquire/'}>{index < 3 ? 'Next collection ↓' : 'Start a conversation ↗'}</a></div>
+</section>
+<style>
+.category-hero { position:relative;isolation:isolate;min-height:680px;height:100svh;max-height:1250px;overflow:hidden;background:#272a27;color:#fff1d4; }
+.category-hero:first-child { height:calc(100svh - 72px); }
+.category-photo { position:absolute;z-index:-3;inset:0;overflow:hidden; }
+.category-photo img { display:block;width:100%;height:100%;object-fit:cover; }
+.category-photo img[data-parallax-active] { position:absolute;left:0;top:-30%;height:160%; }
+.category-photo::after { position:absolute;inset:0;content:'';background:rgb(12 15 13 / .26);pointer-events:none; }
+.category-top,.category-bottom { position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;gap:16px;color:#fff1d4;font-size:9px;text-shadow:0 1px 8px #0006; }
+.category-top { top:28px; }.category-bottom { bottom:28px; }.category-bottom a { text-decoration:none; }
+.category-copy { position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center; }
+.category-copy h1,.category-copy h2 { max-width:none;font-size:clamp(72px,9vw,144px);letter-spacing:-.065em;line-height:.95;color:#fff1d4; }
+.category-copy h1 > span,.category-copy h2 > span { display:none; }
+.category-copy .eyebrow { color:#fff1d4;margin-bottom:26px;text-shadow:0 1px 8px #0006; }
+.category-subtitle { margin:28px 0 0;max-width:290px;font:10px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#fff1d4;text-shadow:0 1px 8px #0006; }
+.category-link { margin-top:32px;background:rgb(15 17 15 / .2);border-color:#fff1d480;color:#fff1d4;min-height:46px;font-size:9px; }
+@media(hover:hover) and (pointer:fine) { .category-link:hover { color:#1e2923;background:#fff1d4; } }
+.coming-soon { margin-top:20px;color:#fff1d4;font-size:8px; }
+.category-guides { position:absolute;z-index:-1;inset:0 33.333%;border-inline:1px dashed #fff1d422; }
+.category-corners { position:absolute;inset:14px 16px 20px;pointer-events:none; }
+.category-corners i { position:absolute;width:16px;height:16px;border:0 solid #fff1d480; }
+.category-corners i:nth-child(1) { top:0;left:0;border-top-width:1px;border-left-width:1px; }
+.category-corners i:nth-child(2) { top:0;right:0;border-top-width:1px;border-right-width:1px; }
+.category-corners i:nth-child(3) { bottom:0;left:0;border-bottom-width:1px;border-left-width:1px; }
+.category-corners i:nth-child(4) { bottom:0;right:0;border-bottom-width:1px;border-right-width:1px; }
+.motion-art { position:absolute;z-index:-2;inset:0;background:#343a37;display:grid;place-items:center; }
+.motion-art > span { position:absolute;width:36%;height:72%;border:1px solid #fff1d42b;transform:rotate(-12deg);background:#3e4540; }
+.motion-art > span:nth-child(2) { transform:rotate(-4deg);background:#444c45; }
+.motion-art > span:nth-child(3) { transform:rotate(5deg);background:#50594f; }
+.play-outline { position:relative;font-size:150px;color:#fff1d412; }
+@media(max-width:700px) {
+ .category-hero,.category-hero:first-child { min-height:560px;height:100svh;max-height:none; }
+ .category-hero:first-child { height:calc(100svh - 66px); }
+ .category-copy h1,.category-copy h2 { font-size:clamp(60px,15vw,96px); }
+ .category-top,.category-bottom { font-size:8px; }
+ .category-bottom > span { display:none; }.category-bottom { justify-content:flex-end;bottom:max(28px,env(safe-area-inset-bottom)); }
+ .category-guides { inset-inline:25%; }.category-subtitle { font-size:9px;max-width:240px; }
+ .motion-art > span { width:64%;height:66%; }
+}
+@media(prefers-reduced-motion:reduce) { .category-photo img { transform:none !important; } }
+</style>

@@ -1,0 +1,6 @@
+---
+import { studies } from "../../data/studies";
+import { isStudyPreview } from "../../data/projects";
+export function getStaticPaths() { return isStudyPreview ? studies.map(study => ({ params: { slug: study.slug } })) : []; }
+return Astro.redirect(`/work/gallery/${Astro.params.slug}/`, 301);
+---

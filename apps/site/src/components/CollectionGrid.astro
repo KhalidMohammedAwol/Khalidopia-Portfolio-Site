@@ -1,0 +1,32 @@
+---
+import type { CatalogEntry } from '../data/catalog';
+interface Props { entries: CatalogEntry[]; }
+const { entries } = Astro.props;
+---
+<div class="collection-grid">
+  {entries.map((entry, index) => <article data-category={entry.category.toLowerCase()} data-reveal class:list={['collection-card', !entry.image && 'pending']}><a href={`/work/gallery/${entry.slug}/`} aria-label={`Open ${entry.title}`}>
+    {entry.image && <div class="card-image"><img src={entry.image.src} alt={entry.image.alt} style={`object-position: ${entry.image.focal}`} loading="lazy" /><span class="image-cross" aria-hidden="true">+</span></div>}
+    <div class="card-caption"><div><p class="mono">{entry.category} <span>/ {String(index % 10 + 1).padStart(2, '0')}</span></p><h3>{entry.title}</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+    {!entry.image && <p class="pending-label mono">{entry.category === 'Film' ? 'Film coming soon' : 'Selection in progress'}</p>}
+  </a></article>)}
+</div>
+<style>
+.collection-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 22px; margin-top:40px; }
+.collection-card { min-width:0; }
+.collection-card a { display:block; text-decoration:none; }
+.card-image { position:relative; overflow:hidden; aspect-ratio:4/3; background:#f0eee8; }
+.card-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 450ms cubic-bezier(.23,1,.32,1); }
+.image-cross { position:absolute;top:15px;right:18px;font:18px var(--mono);color:#fff0cd;text-shadow:0 1px 5px #000; }
+.card-caption { display:flex; justify-content:space-between;align-items:center;gap:16px; padding-top:18px; }
+.card-caption p { margin:0 0 7px; font-size:9px; color:var(--muted); }
+.card-caption p span { opacity:.7; }
+.card-caption h3 { font-size:18px;letter-spacing:-.045em; }
+.card-arrow { font-size:24px; color:var(--muted); }
+.collection-card.pending { border-top:1px solid var(--line); padding-top:10px; }
+.pending .card-caption { padding-top:10px; }
+.pending .card-caption h3 { font-size:16px; color:var(--muted); }
+.pending-label { margin:12px 0 0; color:var(--muted);font-size:8px; }
+@media(hover:hover) and (pointer:fine) { .collection-card a:hover img { transform:scale(1.025); } }
+@media(max-width:700px) { .collection-grid { grid-template-columns:1fr; gap:32px; margin-top:28px; } .card-image { aspect-ratio:4/5; } .card-caption h3 { font-size:18px; } .pending .card-caption h3 { font-size:16px; } }
+@media(prefers-reduced-motion:reduce) { .card-image img { transition:none; } }
+</style>

@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { collections } from '../data/collections';
+---
+<SiteLayout title="Collections" description="Explore wedding, portrait, video and event photography by Khalidopia.">
+  <section class="page-pad collections-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">← Home</a><span aria-hidden="true">/</span><span aria-current="page">Collections</span></nav><p class="eyebrow">Photography & film</p><h1>Collections.</h1>
+    <div class="collections-index">{collections.map((collection,index) => <a href={collection.href} class="category-card"><div class="category-image">{collection.image && <img src={collection.image.src} alt={collection.image.alt} style={`object-position:${collection.image.focal}`} loading={index > 1 ? 'lazy' : 'eager'} />}</div><div class="category-caption"><span class="mono">0{index + 1}</span><h2>{collection.title}</h2><span aria-hidden="true">↗</span></div></a>)}</div>
+  </section>
+</SiteLayout>
+<style>
+.collections-page { padding-top:42px; }.collections-page h1 { max-width:none;font-size:clamp(52px,7vw,100px); }
+.collections-index { display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;margin-top:54px; }.category-card { text-decoration:none; }.category-image { aspect-ratio:4/3;background:#eeece7;overflow:hidden; }.category-image img { width:100%;height:100%;object-fit:cover;display:block; }.category-caption { display:flex;align-items:center;gap:16px;padding-top:18px; }.category-caption .mono { color:var(--muted); }.category-caption h2 { font-size:28px;letter-spacing:-.04em; }.category-caption > span:last-child { margin-left:auto;font-size:24px; }
+@media(max-width:700px) { .collections-index { grid-template-columns:1fr;gap:32px; }.category-caption h2 { font-size:25px; } }
+</style>
