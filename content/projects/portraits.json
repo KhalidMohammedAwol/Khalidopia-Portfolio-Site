@@ -1,0 +1,63 @@
+{
+  "slug": "portraits",
+  "title": "Portraits",
+  "year": "2024",
+  "category": "Portraits",
+  "client": "Self-initiated",
+  "role": "Photography",
+  "description": "Close portraits in available light: freckles, pores, a stray hair. What a face holds when nobody asks it to perform.",
+  "cover": {
+    "src": "/uploads/asset-b4e2d09e-1e88-452c-8505-32847006853f.jpg",
+    "alt": "",
+    "width": 7008,
+    "height": 4672,
+    "position": "28% 45%"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/q8bYHb5TLDGcVCbos4LNNxDUFww.1gjfbmc.jpg",
+      "alt": "",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/DvwCPLER5rLmzTeXm6EuDdfCo.0v66ppa.jpg",
+      "alt": "",
+      "width": 2400,
+      "height": 1808
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/GOE1gKPNKSZTUIdJSLMiLyovo.0v66ppa.jpg",
+      "alt": "",
+      "width": 2400,
+      "height": 1808
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/z5aBuLLCpCj2HwNTW1tLjgAsw.1qbx0kz.jpg",
+      "alt": "",
+      "width": 1999,
+      "height": 2400
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/GAMG5FdVmDFxea54002vmWs4co.1gjfbmc.jpg",
+      "alt": "",
+      "width": 2400,
+      "height": 1600
+    }
+  ],
+  "next": {
+    "label": "Next project",
+    "slug": "events"
+  },
+  "seo": {
+    "title": "Portraits — Cole Navarro",
+    "description": "Close portraits in available light.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  },
+  "gallerySections": [
+    {
+      "id": "shoot-0456a074-0954-4f0a-b2a6-9d1d81836728",
+      "title": "Mesfin"
+    }
+  ]
+}

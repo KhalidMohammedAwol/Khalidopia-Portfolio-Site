@@ -1,0 +1,66 @@
+{
+  "brand": "Khalid Production",
+  "navigation": [
+    {
+      "label": "Work",
+      "href": "/work"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 Khalid Productions ▪ Seattle, WA",
+    "links": [
+      {
+        "label": "contact@khalidopia.com",
+        "href": "mailto:hello@navarro.studio"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/khalidopia/",
+        "newTab": true
+      },
+      {
+        "label": "Vimeo",
+        "href": "https://vimeo.com",
+        "newTab": true
+      },
+      {
+        "label": "Behance",
+        "href": "https://www.behance.net",
+        "newTab": true
+      }
+    ]
+  },
+  "menu": {
+    "kicker": "Khalid Production",
+    "place": "Seattle, WA ",
+    "email": {
+      "label": "hello@navarro.studio",
+      "href": "mailto:hello@navarro.studio"
+    },
+    "socials": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com",
+        "newTab": true
+      },
+      {
+        "label": "Vimeo",
+        "href": "https://vimeo.com",
+        "newTab": true
+      },
+      {
+        "label": "Behance",
+        "href": "https://www.behance.net",
+        "newTab": true
+      }
+    ]
+  }
+}

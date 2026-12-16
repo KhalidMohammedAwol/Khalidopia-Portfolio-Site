@@ -1,0 +1,81 @@
+{
+  "slug": "videos",
+  "title": "Videos",
+  "year": "2026",
+  "category": "Editorial",
+  "client": "Hollis & Rye",
+  "role": "Photography & art direction",
+  "description": "One red room, one dancer and trousers too wide to stand still in. An editorial built on one colour and one gesture.",
+  "videoCards": [
+    {
+      "id": "reel-1",
+      "title": "reel 1",
+      "href": "",
+      "coverSlot": "videos-g001"
+    },
+    {
+      "id": "bezi-vid",
+      "title": "Bezi Vid",
+      "href": "",
+      "coverSlot": "videos-g002"
+    },
+    {
+      "id": "video-1b2a260a-60e6-4891-abca-3fdfa3640e63",
+      "title": "Wedding",
+      "href": "https://youtu.be/J-fg92WGKI0",
+      "coverSlot": "video-1b2a260a-60e6-4891-abca-3fdfa3640e63"
+    },
+    {
+      "id": "video-7a694b10-5bea-4365-92ba-2fb4f1db8bcf",
+      "title": "Yitbarek by Zemari Haile",
+      "href": "https://www.youtube.com/watch?v=6-Cq0tkTnTA",
+      "coverSlot": "video-7a694b10-5bea-4365-92ba-2fb4f1db8bcf"
+    }
+  ],
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/dBvzhbzZaeWmLd1BjRT5ePxkAc.0z1stzp.jpg",
+    "alt": "",
+    "position": "center"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/rBNhOzJpNnxpXcJsjFxwKtqOjtQ.0kfh0eo.jpg",
+      "alt": "",
+      "width": 2048,
+      "height": 1037
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/NLhmthMWiS1CZnLK6iBGUTwD14.1gjfbmc.jpg",
+      "alt": "",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/7du2jiCOA9MMdKbd2ycomTrdaGk.1ybr1wv.jpg",
+      "alt": "",
+      "width": 4800,
+      "height": 3601
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/AMQ4RG2FBR1Avy25zNV5ta3Z5g.1gjfbmc.jpg",
+      "alt": "",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/JogSk7FSPyzIlgeIQzS9Lwm0ylM.1hider4.jpg",
+      "alt": "",
+      "width": 4800,
+      "height": 3200
+    }
+  ],
+  "next": {
+    "label": "Next project",
+    "slug": "weddings"
+  },
+  "seo": {
+    "title": "Videos — Cole Navarro",
+    "description": "One red room, one dancer and trousers too wide to stand still in.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  }
+}
