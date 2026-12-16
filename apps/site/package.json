@@ -1,0 +1,21 @@
+{
+  "name": "@khalidopia/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "media:local": "node scripts/prepare-local-media.mjs",
+    "build": "astro build",
+    "check": "astro check",
+    "build:release": "SITE_RELEASE=true astro build",
+    "media:collections": "node scripts/prepare-collections.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.2",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12"
+  }
+}

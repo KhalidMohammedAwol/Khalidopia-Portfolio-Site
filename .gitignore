@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # dependencies
 /node_modules
 
@@ -31,3 +32,19 @@ content/.contact-submissions/
 
 # typescript
 *.tsbuildinfo
+=======
+/incoming/
+/Photos/
+/apps/site/public/local-media/
+node_modules/
+dist/
+apps/site/.astro/
+.env*
+!.env.example
+.DS_Store
+
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+>>>>>>> destination/main

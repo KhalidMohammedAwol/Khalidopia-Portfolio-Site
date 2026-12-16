@@ -1,0 +1,740 @@
+[
+  {
+    "slug": "wedding-study",
+    "category": "wedding",
+    "sourceCount": 15,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/wedding-study-01.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-02.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-03.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-04.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-05.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-06.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-07.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-08.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-09.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-10.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-11.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-12.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-13.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-14.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-study-15.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      }
+    ]
+  },
+  {
+    "slug": "wedding-02",
+    "category": "wedding",
+    "sourceCount": 20,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/wedding-02-01.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-02.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-03.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-04.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-05.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-06.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-07.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-08.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-09.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-10.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-11.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-12.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-13.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-14.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-15.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-16.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-17.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-18.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-19.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-02-20.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      }
+    ]
+  },
+  {
+    "slug": "wedding-03",
+    "category": "wedding",
+    "sourceCount": 20,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/wedding-03-01.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-02.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-03.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-04.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-05.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-06.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-07.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-08.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-09.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-10.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-11.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-12.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-13.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-14.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-15.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-16.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-17.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-18.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-19.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/wedding-03-20.webp",
+        "alt": "Approved wedding study image",
+        "focal": "50% 12%"
+      }
+    ]
+  },
+  {
+    "slug": "wedding-04",
+    "category": "wedding",
+    "sourceCount": 12,
+    "ready": false,
+    "images": []
+  },
+  {
+    "slug": "event-study",
+    "category": "event",
+    "sourceCount": 14,
+    "ready": false,
+    "images": []
+  },
+  {
+    "slug": "event-02",
+    "category": "event",
+    "sourceCount": 20,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/event-02-01.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-02.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-03.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-04.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-05.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-06.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-07.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-08.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-09.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-10.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-11.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-12.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-13.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-14.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-15.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-16.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-17.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-18.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-19.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-02-20.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      }
+    ]
+  },
+  {
+    "slug": "event-03",
+    "category": "event",
+    "sourceCount": 17,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/event-03-01.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-02.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-03.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-04.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-05.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-06.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-07.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-08.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-09.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-10.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-11.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-12.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-13.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-14.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-15.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-16.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/event-03-17.webp",
+        "alt": "Approved event study image",
+        "focal": "50% 12%"
+      }
+    ]
+  },
+  {
+    "slug": "portrait-01",
+    "category": "portrait",
+    "sourceCount": 9,
+    "ready": false,
+    "images": []
+  },
+  {
+    "slug": "portrait-02",
+    "category": "portrait",
+    "sourceCount": 13,
+    "ready": false,
+    "images": []
+  },
+  {
+    "slug": "portrait-03",
+    "category": "portrait",
+    "sourceCount": 20,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/portrait-03-01.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-02.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-03.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-04.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-05.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-06.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-07.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-08.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-09.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-10.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-11.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-12.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-13.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-14.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-15.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-16.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-17.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-18.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-19.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-03-20.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      }
+    ]
+  },
+  {
+    "slug": "portrait-04",
+    "category": "portrait",
+    "sourceCount": 10,
+    "ready": false,
+    "images": []
+  },
+  {
+    "slug": "portrait-05",
+    "category": "portrait",
+    "sourceCount": 3,
+    "ready": false,
+    "images": []
+  },
+  {
+    "slug": "portrait-06",
+    "category": "portrait",
+    "sourceCount": 16,
+    "ready": true,
+    "images": [
+      {
+        "src": "/local-media/portrait-06-01.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-02.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-03.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-04.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-05.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-06.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-07.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-08.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-09.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-10.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-11.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-12.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-13.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-14.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-15.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      },
+      {
+        "src": "/local-media/portrait-06-16.webp",
+        "alt": "Approved portrait study image",
+        "focal": "50% 12%"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "@khalidopia/content-schema",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.1.5"
+  }
+}

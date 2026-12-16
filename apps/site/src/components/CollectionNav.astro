@@ -1,0 +1,13 @@
+---
+import { collections } from '../data/collections';
+interface Props { current?: string; }
+const { current = 'wedding' } = Astro.props;
+---
+<nav class="collection-nav mono" aria-label="Collections">{collections.map((collection, index) => <a href={collection.href} aria-current={current === collection.key ? 'page' : undefined}><span class="filter-index">0{index + 1}</span>{collection.title}<span class="filter-dot" aria-hidden="true"></span></a>)}</nav>
+<style>
+.collection-nav { display:flex;flex-wrap:wrap;gap:30px;margin-top:40px;border-bottom:1px solid var(--line); }
+.collection-nav a { display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 0;color:var(--muted);text-decoration:none;font-size:10px;border-bottom:1px solid transparent;margin-bottom:-1px; }
+.filter-index { font-size:8px;opacity:.7; }.filter-dot { width:4px;height:4px;background:currentColor;border-radius:50%;opacity:0;margin-left:8px; }
+.collection-nav a[aria-current] { color:var(--ink);border-bottom-color:var(--ink); }.collection-nav a[aria-current] .filter-dot { opacity:1; }
+@media(max-width:700px) { .collection-nav { gap:18px;margin-top:28px; }.collection-nav a { font-size:9px;gap:7px; }.filter-dot { display:none; }.filter-index { font-size:7px; } }
+</style>

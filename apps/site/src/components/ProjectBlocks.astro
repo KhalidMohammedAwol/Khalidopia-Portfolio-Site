@@ -1,0 +1,36 @@
+---
+import type { PublicProject } from '../../../../packages/content-schema/src/index';
+interface Props { project: PublicProject; }
+const { project } = Astro.props;
+const images = project.images;
+const library = import.meta.env.PUBLIC_BUNNY_LIBRARY_ID;
+const imageProps = (id: string) => {
+  const image = images.find(item => item.id === id)!;
+  const renditions = image.renditions.filter(item => item.format === 'webp');
+  const fallback = renditions.at(-1) ?? image.renditions.at(-1)!;
+  return { src: fallback.src, alt: image.alt, width: fallback.width, height: fallback.height,
+    srcset: (renditions.length ? renditions : image.renditions.filter(item => item.format === fallback.format)).map(item => `${item.src} ${item.width}w`).join(', '),
+    style: `object-position: ${image.focalPoint?.x ?? 50}% ${image.focalPoint?.y ?? 12}%` };
+};
+---
+<section class="project-blocks" aria-label={`${project.title} story`}>
+  {project.blocks.map(block => {
+    if (block.type === 'text') return <p class="story-copy">{block.body}</p>;
+    if (block.type === 'closing') return <div class="story-close"><p>{block.body}</p><a class="text-link" href="/inquire/">Begin your story →</a></div>;
+    if (block.type === 'film') return <div class="story-film">{library && project.film ? <><p>Playing this film connects to Bunny Stream.</p><a class="button" href={`https://iframe.mediadelivery.net/embed/${encodeURIComponent(library)}/${encodeURIComponent(project.film.videoId)}?autoplay=false`} target="_blank" rel="noopener noreferrer">Watch film ↗</a>{project.film.captionsPath && <a class="text-link" href={project.film.captionsPath}>Captions</a>}</> : <p>Film playback is being prepared.</p>}</div>;
+    const ids = block.type === 'pair' || block.type === 'offset' ? block.imageIds : [block.imageId];
+    return <div class:list={['story-images', `story-${block.type}`]}>{ids.map(id => <button type="button" data-lightbox-index={images.findIndex(image => image.id === id)} aria-label={`View ${images.find(image => image.id === id)!.alt}`}><img {...imageProps(id)} sizes={ids.length > 1 ? '(max-width: 700px) 100vw, 42vw' : '84vw'} loading="lazy" /></button>)}</div>;
+  })}
+</section>
+<style>
+.project-blocks { padding: 0 max(20px, 8vw); display: grid; gap: 48px; }
+.story-images { display: grid; gap: 20px; }
+.story-images button { min-width: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #f0eee8; cursor: zoom-in; }
+.story-images img { display: block; width: 100%; height: auto; }
+.story-pair, .story-offset { grid-template-columns: 1fr 1fr; align-items: center; }
+.story-offset { grid-template-columns: 1.5fr 1fr; align-items: end; }
+.story-single { max-width: 680px; width: 100%; margin: auto; }
+.story-copy, .story-close { max-width: 640px; margin: 24px auto; white-space: pre-line; font-size: 19px; line-height: 1.7; }
+.story-film { padding: 40px; border: 1px solid var(--line); border-radius: 0; }
+@media(max-width:700px) { .story-pair,.story-offset { grid-template-columns: 1fr; } .project-blocks { gap: 24px; } }
+</style>

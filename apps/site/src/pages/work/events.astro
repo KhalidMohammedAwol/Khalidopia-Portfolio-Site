@@ -1,0 +1,6 @@
+---
+import CollectionPage from '../../components/CollectionPage.astro';
+import { collectionForCategory } from '../../data/collections';
+const collection = collectionForCategory('event');
+---
+<CollectionPage collection={collection} />

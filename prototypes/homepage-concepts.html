@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#202426" />
+    <title>Khalidopia — homepage concepts</title>
+    <style>
+      :root { color-scheme: light; --paper: #f4f1eb; --ink: #202b2b; --blue: #315b60; --line: rgb(32 43 43 / .22); }
+      * { box-sizing: border-box; }
+      html { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 Arial, sans-serif; }
+      button { font: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+      img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .picker { position: sticky; z-index: 5; top: 0; display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; background: rgb(244 241 235 / .92); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+      .picker button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 99px; padding: 8px 12px; color: inherit; background: transparent; cursor: pointer; }
+      .picker button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .picker button:active { transform: scale(.97); }
+      .concept { display: none; min-height: 100svh; padding: 18px 18px 48px; }
+      .concept.is-active { display: block; animation: reveal .45s ease both; }
+      .masthead { display: flex; justify-content: space-between; align-items: center; letter-spacing: .08em; font-size: 11px; text-transform: uppercase; }
+      .masthead strong { font-size: 13px; letter-spacing: .16em; }
+      .eyebrow { margin: 22px 0 9px; color: var(--blue); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+      h1, h2 { margin: 0; font-weight: 400; letter-spacing: -.045em; }
+      h1 { max-width: 9ch; font-family: Georgia, serif; font-size: clamp(47px, 15vw, 82px); line-height: .92; }
+      h2 { font-size: 32px; line-height: 1; }
+      .lead { max-width: 32rem; margin: 18px 0 28px; color: rgb(32 43 43 / .76); }
+      .hero { height: 62svh; max-height: 680px; margin: 22px 0 34px; overflow: hidden; }
+      .hero img { object-position: 50% 35%; }
+      .link { display: inline-flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+      .link::after { content: "↗"; font-size: 17px; }
+      .story { margin-top: 64px; }
+      .story-label { display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--blue); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
+      .story img { height: 66svh; max-height: 620px; }
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .pair img { height: 44svh; }
+      .inquire { margin-top: 70px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+      .bold { --paper: #202426; --ink: #f4f1eb; --blue: #d2a36c; background: var(--paper); color: var(--ink); }
+      .bold .picker { background: rgb(32 36 38 / .92); }
+      .bold h1 { max-width: 11ch; font-family: Arial, sans-serif; font-weight: 700; letter-spacing: -.085em; line-height: .84; text-transform: uppercase; }
+      .bold .lead { color: rgb(244 241 235 / .7); }
+      .bold .hero { height: 70svh; margin-top: 34px; border: 1px solid rgb(244 241 235 / .3); }
+      .bold .hero img { filter: saturate(.82) contrast(1.1); }
+      .bold .story img { filter: saturate(.88); }
+
+      .gallery { --paper: #f5f5f7; --ink: #1d1d1f; --blue: #0071e3; background: radial-gradient(circle at 82% 8%, #e9edf0 0, transparent 28rem), radial-gradient(circle at 8% 56%, #eeeae4 0, transparent 30rem), var(--paper); color: var(--ink); font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; }
+      .gallery .picker { background: rgb(245 245 247 / .84); border-color: rgb(29 29 31 / .12); box-shadow: 0 8px 30px rgb(29 29 31 / .08); }
+      .gallery .picker button { border-color: rgb(29 29 31 / .14); }
+      .gallery h1 { max-width: 12ch; font-family: inherit; font-weight: 600; letter-spacing: -.055em; line-height: .98; }
+      .gallery .hero { height: 70svh; margin-top: 28px; border-radius: 26px; box-shadow: 0 18px 42px rgb(29 29 31 / .12); }
+      .gallery .hero img { object-position: 50% 12%; }
+      .gallery .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+      .gallery .grid figure { margin: 0; }
+      .gallery .grid figure:first-child { grid-column: 1 / -1; margin-bottom: 10px; }
+      .gallery .grid img { height: 52svh; border-radius: 20px; box-shadow: 0 10px 26px rgb(29 29 31 / .08); }
+      .gallery .grid figure:not(:first-child) img { height: 38svh; }
+      .gallery figcaption { margin: 8px 4px 0; color: rgb(29 29 31 / .5); font-size: 12px; letter-spacing: .01em; }
+      .gallery .film-card { position: relative; min-height: 48svh; margin-top: 12px; overflow: hidden; border: 0; border-radius: 20px; padding: 0; background: #c9ced0; cursor: pointer; box-shadow: 0 10px 26px rgb(29 29 31 / .08); }
+      .gallery .film-card img { position: absolute; inset: 0; object-position: 50% 42%; }
+      .gallery .film-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 42%, rgb(29 29 31 / .48)); }
+      .gallery .film-card > span { position: absolute; z-index: 1; right: 18px; bottom: 16px; left: 18px; display: flex; justify-content: space-between; align-items: center; color: white; font-size: 13px; letter-spacing: .01em; }
+      .gallery .film-card strong { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .86); color: var(--ink); font-size: 16px; }
+      .gallery .inquire { border-color: rgb(29 29 31 / .14); }
+      .gallery .link { color: var(--blue); font-size: 13px; letter-spacing: .01em; text-transform: none; }
+      .gallery .link::after { content: "→"; }
+      @media (prefers-reduced-transparency: reduce) { .gallery .picker { background: var(--paper); backdrop-filter: none; } }
+
+      .cinematic { --paper: #182425; --ink: #f6f3ed; --blue: #aabfc0; background: var(--paper); color: var(--ink); }
+      .cinematic .picker { background: rgb(24 36 37 / .92); }
+      .cinematic .hero { height: 68svh; margin-top: 26px; }
+      .cinematic .hero img { object-position: 50% 45%; }
+      .cinematic .lead { color: rgb(246 243 237 / .7); }
+      .cinematic .story { display: grid; gap: 16px; }
+      .cinematic .story img { height: 55svh; }
+      .cinematic .pair { gap: 3px; }
+      .cinematic .inquire { border-color: rgb(246 243 237 / .3); }
+
+      @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .concept.is-active { animation: none; } }
+      @media (min-width: 760px) {
+        body { max-width: 1440px; margin: auto; }
+        .picker { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); width: max-content; border: 1px solid var(--line); border-radius: 99px; }
+        .concept { padding: 34px 6vw 80px; }
+        .hero { width: 58%; height: 76svh; margin: 70px 0 34px auto; }
+        .concept > .eyebrow, .concept > h1, .concept > .lead, .concept > .link { display: block; width: 38%; }
+        .concept > .eyebrow { margin-top: 16vh; }
+        .concept > h1 { position: absolute; top: 27vh; z-index: 1; }
+        .story { margin-top: 15vh; }
+        .story img { width: 68%; height: 75vh; }
+        .pair { width: 68%; margin-left: auto; }
+        .cinematic .story { grid-template-columns: 1.4fr .8fr; align-items: end; }
+        .cinematic .story img { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="picker" aria-label="Concept picker" role="tablist">
+      <button type="button" role="tab" aria-selected="true" aria-controls="bold">A · Bold Cinematic</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="gallery">B · Modern Art Gallery</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="cinematic">D · Editorial Hybrid</button>
+    </nav>
+
+    <main>
+      <section class="concept bold is-active" id="bold" role="tabpanel">
+        <header class="masthead"><strong>Khalidopia</strong><span>Menu</span></header>
+        <p class="eyebrow">Weddings / Events</p>
+        <h1>Stories with a little weather in them.</h1>
+        <p class="lead">[owner-supplied headline and introduction]</p>
+        <a class="link" href="#bold-story">View selected work</a>
+        <div class="hero"><img src="../Photos/weddings/BKemal/A7403422.jpg" alt="Approved wedding study image" /></div>
+        <div class="story" id="bold-story"><div class="story-label"><span>[story title]</span><span>01 / 03</span></div><img src="../Photos/weddings/BKemal/A7403405.jpg" alt="Approved wedding study image" /></div>
+        <div class="pair"><img src="../Photos/weddings/BKemal/A7403519.jpg" alt="Approved wedding study image" /><img src="../Photos/weddings/BKemal/A7403422.jpg" alt="Approved wedding study image" /></div>
+        <p class="inquire"><a class="link" href="#">Inquire about your date</a></p>
+      </section>
+
+      <section class="concept gallery" id="gallery" role="tabpanel">
+        <header class="masthead"><strong>Khalidopia</strong><span>Menu</span></header>
+        <p class="eyebrow">Selected work · Weddings / Events</p>
+        <h1>The work, first.</h1>
+        <div class="hero"><img src="../Photos/weddings/BKemal/A7403405.jpg" alt="Approved wedding study image" /></div>
+        <div class="grid">
+          <figure><img src="../Photos/weddings/BKemal/A7403422.jpg" alt="Approved wedding study image" /><figcaption>01</figcaption></figure>
+          <figure><img src="../Photos/weddings/BKemal/A7403519.jpg" alt="Approved wedding study image" /><figcaption>02</figcaption></figure>
+          <figure><img src="../Photos/weddings/BKemal/A7403462.jpg" alt="Approved wedding study image" /><figcaption>03</figcaption></figure>
+          <figure><img src="../Photos/weddings/BKemal/A7403480.jpg" alt="Approved wedding study image" /><figcaption>04</figcaption></figure>
+          <figure><img src="../Photos/weddings/BKemal/A7403486.jpg" alt="Approved wedding study image" /><figcaption>05</figcaption></figure>
+        </div>
+        <button class="film-card" type="button" aria-label="Film placeholder — add approved video asset later"><img src="../Photos/weddings/BKemal/A7403581.jpg" alt="Approved wedding study image" /><span><span>Film</span><strong aria-hidden="true">▶</strong></span></button>
+      </section>
+
+      <section class="concept cinematic" id="cinematic" role="tabpanel">
+        <header class="masthead"><strong>Khalidopia</strong><span>Menu</span></header>
+        <p class="eyebrow">Weddings / Events</p>
+        <h1>For the days that keep moving.</h1>
+        <p class="lead">[owner-supplied headline and introduction]</p>
+        <a class="link" href="#cinematic-story">Enter the stories</a>
+        <div class="hero"><img src="../Photos/weddings/BKemal/A7403405.jpg" alt="Approved wedding study image" /></div>
+        <div class="story" id="cinematic-story"><div><div class="story-label"><span>[story title]</span><span>Wedding / 01</span></div><img src="../Photos/weddings/BKemal/A7403422.jpg" alt="Approved wedding study image" /></div><div class="pair"><img src="../Photos/weddings/BKemal/A7403519.jpg" alt="Approved wedding study image" /><img src="../Photos/weddings/BKemal/A7403405.jpg" alt="Approved wedding study image" /></div></div>
+        <p class="inquire"><a class="link" href="#">Begin an inquiry</a></p>
+      </section>
+    </main>
+    <script>
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      tabs.forEach((tab) => tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+        panels.forEach((panel) => panel.classList.toggle('is-active', panel.id === tab.getAttribute('aria-controls')));
+      }));
+
+    </script>
+  </body>
+</html>
